@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Audio Processing System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Medical Audio Processing System</h1>
+            <p>Upload medical audio recordings for AI-powered transcription and analysis</p>
+        </header>
+
+        <!-- Upload Audio -->
+        <div class="card" id="upload-section">
+            <div class="card-header">
+                <h2>Upload Audio</h2>
+            </div>
+            <div class="card-body card-body-compact">
+                <div class="upload-area-compact" id="upload-area">
+                    <input type="file" id="audio-file" accept="audio/*" hidden>
+                    <div class="upload-content-compact">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span>Click or drag audio file</span>
+                        <span class="file-types">MP3, WAV, M4A</span>
+                    </div>
+                    <div class="file-info" id="file-info" style="display: none;">
+                        <span><strong>File:</strong> <span id="file-name"></span> (<span id="file-size"></span>)</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-sm" id="transcribe-btn" disabled>Upload & Analyze</button>
+            </div>
+        </div>
+
+        <!-- Clinical Form -->
+        <div class="card" id="form-section" style="display: none;">
+            <div class="card-header">
+                <h2>Clinical Form</h2>
+            </div>
+            <div class="card-body">
+                <form id="clinical-form">
+                    <div class="form-group">
+                        <label for="chiefComplaints">Chief Complaint(s)</label>
+                        <textarea id="chiefComplaints"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="historyOfPresentIllness">History of Present Illness (HPI)</label>
+                        <textarea id="historyOfPresentIllness"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="pastMedicalSurgicalHistory">Past Medical / Surgical History</label>
+                        <textarea id="pastMedicalSurgicalHistory"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="medications">Medications</label>
+                            <textarea id="medications"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="allergies">Allergies</label>
+                            <textarea id="allergies"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="familyHistory">Family History</label>
+                            <textarea id="familyHistory"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="socialHistory">Social History</label>
+                            <textarea id="socialHistory"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="examinationFindings">Examination Findings</label>
+                            <textarea id="examinationFindings"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="investigations">Investigations</label>
+                            <textarea id="investigations"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="diagnosisImpression">Diagnosis / Impression</label>
+                        <textarea id="diagnosisImpression"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="differentialDiagnosis">Differential Diagnosis</label>
+                            <textarea id="differentialDiagnosis"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="prescriptions">Prescriptions</label>
+                            <textarea id="prescriptions"></textarea>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" id="new-recording-btn">Clear</button>
+                        <button type="button" class="btn btn-primary" id="download-pdf-btn">Download PDF</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loading-overlay" style="display: none;">
+            <div class="spinner"></div>
+            <p id="loading-text">Processing...</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+

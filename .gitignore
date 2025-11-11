@@ -1,0 +1,44 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+.turbo/
+.cache/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Builds / coverage / logs
+dist/
+build/
+coverage/
+logs/
+*.log
+
+# Audio and large binaries
+*.mp3
+*.wav
+*.m4a
+*.mp4
+*.flac
+*.ogg
+*.webm
+src/audio/
+
+# Misc
+public/*.map
+.vercel/
+.netlify/
+
